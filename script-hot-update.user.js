@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         |🥇PP网课小助手|飘飘|热更新版本|
 // @namespace    飘飘
-// @version      2.2.0
+// @version      2.3.0
 // @author       PIAOPIAO
 // @license      MIT
-// @description  轻量级引导脚本，自动拉取最新代码执行。支持热更新，无需手动更新脚本。
+// @description  【超星学习通｜知到智慧树｜雨课堂】【Claude ChatGPT Gemini Deepseek 等7款模型接入】【多种自动答题【学习通全题型答题】免费题库】【手机平板支持】【拥有题库 AI双重校验】。
 // @icon         https://cdn.jsdmirror.com/gh/piaopiaosir/pp-course-assistant@main/icon.webp
 // @match        *://*.chaoxing.com/*
 // @match        *://*.xuexitong.com/*
@@ -14,8 +14,9 @@
 // @match        *://*.hnsyu.net/*
 // @match        *://*.gdhkmooc.com/*
 // @match        *://*.sslibrary.com/*
+// @match        *://onlineexamh5new.zhihuishu.com/*
 // @match        *://*.zhihuishu.com/*
-// @match        *://*.hike-teaching-center.polymas.com/*
+// @match        *://*.polymas.com/*
 // @match        *://*.yuketang.cn/*
 // @match        *://*.gdufemooc.cn/*
 // @match        *://*.txootd.cn/*
@@ -28,10 +29,12 @@
 // @require      https://lib.baomitu.com/blueimp-md5/2.19.0/js/md5.min.js
 // @resource     ElementPlusStyle  https://lib.baomitu.com/element-plus/2.8.2/index.min.css
 // @resource     fontDecryptLib    https://cdn.jsdmirror.com/gh/piaopiaosir/pp-font-decrypt@v1.1.0/font-decrypt.js
-// @connect      scriptcat.org
+// @resource     fontDecryptLibGh  https://gh-proxy.com/https://raw.githubusercontent.com/piaopiaosir/pp-font-decrypt/v1.1.0/font-decrypt.js
 // @connect      *
 // @grant        GM_addStyle
 // @grant        GM_getResourceText
+// @grant        GM_getTab
+// @grant        GM_saveTab
 // @grant        GM_getValue
 // @grant        GM_info
 // @grant        GM_setValue
