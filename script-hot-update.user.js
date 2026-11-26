@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         |🥇PP网课小助手|飘飘|热更新版本|
 // @namespace    飘飘
-// @version      2.3.0
+// @version      2.3.1
 // @author       PIAOPIAO
 // @license      MIT
-// @description  【超星学习通｜知到智慧树｜雨课堂】【Claude ChatGPT Gemini Deepseek 等7款模型接入】【多种自动答题【学习通全题型答题】免费题库】【手机平板支持】【拥有题库 AI双重校验】。
+// @description  🎓网课自动答题/刷课助手·热更新版｜超星学习通·知到智慧树·雨课堂｜视频自动播放倍速+章节任务+作业考试全题型自动答题｜免费题库+Claude/ChatGPT/Gemini/DeepSeek等7款AI双重校验｜云端自动更新免重装｜手机平板可用｜免费开源
 // @icon         https://cdn.jsdmirror.com/gh/piaopiaosir/pp-course-assistant@main/newicon.png
 // @match        *://*.chaoxing.com/*
 // @match        *://*.xuexitong.com/*
@@ -40,9 +40,14 @@
 // @grant        GM_xmlhttpRequest
 // @grant        unsafeWindow
 // @run-at       document-start
-// @tag          ChatGPT|Gemini|Deepseek多模型支持
+// @tag          超星学习通
+// @tag          知到智慧树
+// @tag          雨课堂
+// @tag          网课自动答题
 // @tag          免费题库
 // @tag          全题型支持
+// @tag          AI多模型
+// @tag          热更新
 // ==/UserScript==
 
 (function () {
