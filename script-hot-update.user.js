@@ -144,20 +144,41 @@
         });
     }
 
-    async function fetchRangeText(url, range, timeout) {
+    const VERSION_RE = /\/\/\s*@version\s+(\d+\.\d+\.\d+)/;
+    const VERSION_PREFIX_BYTES = 64 * 1024;
+
+    async function fetchVersionText(url, timeout, maxBytes) {
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
         const timer = controller ? setTimeout(() => controller.abort(), timeout) : null;
         try {
             const response = await fetch(url, {
                 method: 'GET',
-                headers: { Range: range },
                 cache: 'no-store',
                 ...(controller ? { signal: controller.signal } : {})
             });
             if (response.status !== 200 && response.status !== 206) {
                 throw new Error(`HTTP ${response.status}`);
             }
-            return await response.text();
+            const reader = response.body && typeof response.body.getReader === 'function' ? response.body.getReader() : null;
+            if (!reader || typeof TextDecoder !== 'function') {
+                return await response.text();
+            }
+            const limit = maxBytes || VERSION_PREFIX_BYTES;
+            const decoder = new TextDecoder();
+            let text = '';
+            let bytes = 0;
+            try {
+                while (bytes < limit) {
+                    const chunk = await reader.read();
+                    if (!chunk || chunk.done) break;
+                    bytes += chunk.value ? chunk.value.length : 0;
+                    text += decoder.decode(chunk.value, { stream: true });
+                    if (VERSION_RE.test(text)) break;
+                }
+            } finally {
+                try { await reader.cancel(); } catch (e) {}
+            }
+            return text;
         } finally {
             if (timer) clearTimeout(timer);
         }
@@ -193,8 +214,8 @@
             try {
                 log.info(`从${source.name}获取版本信息...`);
                 let text;
-                if (source.range && typeof fetch === 'function') {
-                    text = await fetchRangeText(source.url, source.range, source.timeout);
+                if (source.prefix && typeof fetch === 'function') {
+                    text = await fetchVersionText(source.url, source.timeout);
                 } else {
                     const url = source.url + (source.url.includes('?') ? '&' : '?') + 't=' + Date.now();
                     text = await httpGet(url, true, { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }, source.timeout);
@@ -242,7 +263,7 @@
 
     async function fetchLatestVersion() {
         return fetchVersionFromSources([
-            { name: 'gh-proxy', url: CONFIG.SOURCE.GH_PROXY_URL, updateUrl: CONFIG.SOURCE.GH_PROXY_URL, range: 'bytes=0-8191', timeout: 10000 },
+            { name: 'gh-proxy', url: CONFIG.SOURCE.GH_PROXY_URL, updateUrl: CONFIG.SOURCE.GH_PROXY_URL, prefix: true, timeout: 20000 },
             { name: '脚本猫 meta', url: CONFIG.VERSION_SERVER.VERSION_URL, updateUrl: CONFIG.SCRIPTCAT.CODE_URL, timeout: 30000 },
             { name: 'CDN', url: CONFIG.SOURCE.CDN_URL, updateUrl: CONFIG.SOURCE.CDN_URL, timeout: 20000 }
         ]);
@@ -673,7 +694,7 @@
         try {
             log.info('检查引导脚本版本...');
             const latest = await fetchVersionFromSources([
-                { name: 'gh-proxy', url: CONFIG.SOURCE.BOOTSTRAP_GH_PROXY_URL, updateUrl: CONFIG.SOURCE.BOOTSTRAP_GH_PROXY_URL, range: 'bytes=0-8191', timeout: 10000 },
+                { name: 'gh-proxy', url: CONFIG.SOURCE.BOOTSTRAP_GH_PROXY_URL, updateUrl: CONFIG.SOURCE.BOOTSTRAP_GH_PROXY_URL, prefix: true, timeout: 20000 },
                 { name: '脚本猫 meta', url: CONFIG.VERSION_SERVER.BOOTSTRAP_VERSION_URL, updateUrl: CONFIG.VERSION_SERVER.BOOTSTRAP_UPDATE_URL, timeout: 30000 },
                 { name: 'CDN', url: CONFIG.SOURCE.BOOTSTRAP_CDN_URL, updateUrl: CONFIG.SOURCE.BOOTSTRAP_CDN_URL, timeout: 20000 }
             ]);
