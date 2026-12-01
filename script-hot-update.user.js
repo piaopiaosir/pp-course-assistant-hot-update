@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         |🥇PP网课小助手|飘飘|热更新版本|超星学习通·知到智慧树·雨课堂|
 // @namespace    飘飘
-// @version      2.5.0
+// @version      2.5.1
 // @author       PIAOPIAO
 // @license      MIT
-// @description  (´-ω-`)《题库免费、AI 双校验，这合理吗？》｜超星学习通·知到智慧树·雨课堂｜视频自动播放倍速+章节任务+作业考试全题型自动答题｜免费题库+Claude/ChatGPT/Gemini/DeepSeek等7款AI双重校验｜云端自动更新免重装｜手机平板可用｜免费开源
+// @description  (´-ω-`)《题库免费、AI 双校验，这合理吗？》｜超星学习通·知到智慧树·雨课堂｜Claude/ChatGPT/Gemini/DeepSeek等N款AI都支持哦｜视频自动播放倍速+章节任务+作业考试全题型自动答题｜手机平板可用｜
 // @icon         https://cdn.jsdmirror.com/gh/piaopiaosir/pp-course-assistant@main/newicon.png
 // @match        *://*.chaoxing.com/*
 // @match        *://*.xuexitong.com/*
