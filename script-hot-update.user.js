@@ -399,6 +399,26 @@
         throw lastError || new Error('脚本下载失败');
     }
 
+    function capturePageNatives() {
+        const verifiesNatives = (() => {
+            try {
+                return !!(window.originFunction && typeof window.originFunction === 'object');
+            } catch (e) {
+                return false;
+            }
+        })();
+        if (!verifiesNatives) return null;
+        let getSelection = null;
+        let attachShadow = null;
+        try { getSelection = document.getSelection; } catch (e) {}
+        try { attachShadow = Element.prototype.attachShadow; } catch (e) {}
+        if (!getSelection && !attachShadow) return null;
+        return function restorePageNatives() {
+            try { if (getSelection) document.getSelection = getSelection; } catch (e) {}
+            try { if (attachShadow) Element.prototype.attachShadow = attachShadow; } catch (e) {}
+        };
+    }
+
     function executeCode(code) {
         try {
             log.info('执行脚本代码...');
@@ -413,7 +433,12 @@
                 throw new Error('Vue 未加载，请检查 @require 配置');
             }
             log.info('依赖库检查: Vue=' + (typeof Vue !== 'undefined') + ', Pinia=' + (typeof Pinia !== 'undefined') + ', RxJS=' + (typeof rxjs !== 'undefined') + ', MD5=' + (typeof md5 !== 'undefined') + ', ElementPlus=' + (typeof ElementPlus !== 'undefined') + (typeof ElementPlus !== 'undefined' && ElementPlus.version ? '(' + ElementPlus.version + ')' : ''));
-            eval(executableCode);
+            const restorePageNatives = capturePageNatives();
+            try {
+                eval(executableCode);
+            } finally {
+                if (restorePageNatives) restorePageNatives();
+            }
             log.success('脚本执行成功');
             setupMainWindowObserver();
         } catch (e) {
