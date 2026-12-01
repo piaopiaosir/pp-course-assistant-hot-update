@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         |🥇PP网课小助手|飘飘|热更新版本|超星学习通·知到智慧树·雨课堂|
 // @namespace    飘飘
-// @version      2.3.3
+// @version      2.4.0
 // @author       PIAOPIAO
 // @license      MIT
 // @description  🎓网课自动答题/刷课助手·热更新版｜超星学习通·知到智慧树·雨课堂｜视频自动播放倍速+章节任务+作业考试全题型自动答题｜免费题库+Claude/ChatGPT/Gemini/DeepSeek等7款AI双重校验｜云端自动更新免重装｜手机平板可用｜免费开源
