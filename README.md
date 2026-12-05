@@ -134,3 +134,14 @@
 - 运行时会向服务器上传题目节点的原始 HTML 用于解析，不包含账号、密码等隐私信息
 - 题库 / AI 为第三方服务，其内容、费用与可用性由第三方负责
 - 因使用方式不当造成的学习记录异常或账号风险，需由使用者自行承担
+
+---
+
+## 🔗 项目地址
+
+本说明文件同时用于热更新与非热更新两个仓库，按需选择：
+
+- 非热更新版：https://github.com/piaopiaosir/pp-course-assistant
+- 热更新版：https://github.com/piaopiaosir/pp-course-assistant-hot-update
+
+欢迎 Star ⭐ / 提 Issue / 提 PR，问题与建议也可以通过「反馈」页留言
